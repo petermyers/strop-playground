@@ -1,0 +1,27 @@
+name: Check strop
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 6 * * 1' # weekly: catch a bad release even when nothing changes here
+  workflow_dispatch:
+
+jobs:
+  check:
+    name: Typecheck and test the published package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: npm
+      - run: npm ci
+      - name: Use the latest published strop
+        run: |
+          npm install --no-save --prefer-online strop@latest
+          node -e "console.log('Testing strop', JSON.parse(require('fs').readFileSync('node_modules/strop/package.json', 'utf8')).version)"
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:cjs

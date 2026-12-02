@@ -1,0 +1,21 @@
+{
+  "name": "strop-playground",
+  "private": true,
+  "type": "module",
+  "description": "A consumer project for strop: installs the packed tarball and checks it like a user would.",
+  "scripts": {
+    "setup": "node scripts/install-local.ts",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.bundler.json && tsc -p tsconfig.node16.json && node node_modules/ts5/bin/tsc -p tsconfig.legacy.json",
+    "test": "node --test --enable-source-maps test/",
+    "check": "npm run setup && npm run typecheck && npm test && npm run test:cjs",
+    "test:cjs": "rm -rf cjs/build && tsc -p cjs/tsconfig.json && node node_modules/ts5/bin/tsc -p cjs/tsconfig.legacy.json && node cjs/build/modern/main.js modern && node cjs/build/legacy/main.js legacy"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "ts5": "npm:typescript@~5.9",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "strop": "^1.0.0"
+  }
+}

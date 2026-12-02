@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "module": "commonjs", "moduleResolution": "node", "target": "es2022", "strict": true, "noEmit": true, "skipLibCheck": false, "lib": ["esnext"], "types": ["node"] },
+  "files": ["legacy/check.ts"]
+}

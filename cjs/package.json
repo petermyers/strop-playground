@@ -1,0 +1,6 @@
+{
+  "name": "strop-playground-cjs",
+  "private": true,
+  "type": "commonjs",
+  "description": "A CommonJS consumer: TypeScript compiled to require() calls, then run."
+}
